@@ -1,0 +1,24 @@
+Task:
+- task_id: {{task_id}}
+- section_id: {{section_id}}
+- task_title: {{task_title}}
+- allow_creativity: {{allow_creativity}}  (true/false)
+- desired_ops: {{desired_ops}} (e.g. "update_atom world.*", "create_atom place.*")
+
+Known Facts (authoritative):
+{{known_facts_json}}
+
+Existing Atoms Summary (authoritative, abbreviated):
+{{atoms_summary_json}}
+
+Allowed Atom Types and Allowed Fields:
+{{allowed_fields_json}}
+
+Author Answers (most recent):
+{{author_answers_json}}
+
+Patch Envelope Schema:
+{{patch_envelope_schema_json}}
+
+Instruction:
+Draft a Patch Envelope JSON that completes this task with minimal, safe changes.

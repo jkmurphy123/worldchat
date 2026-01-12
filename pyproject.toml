@@ -1,0 +1,17 @@
+[project]
+name = "worldchat"
+version = "0.1.0"
+description = "Guided world-building chat workflow (plan -> preview -> approve -> apply)"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.7",
+  "pydantic>=2.7",
+]
+
+[project.scripts]
+worldchat = "worldchat.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

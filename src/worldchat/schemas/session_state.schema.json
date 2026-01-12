@@ -1,0 +1,305 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.local/worldchat/session_state.schema.json",
+    "title": "WorldChat Session State",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "version",
+        "store_id",
+        "session_id",
+        "created_at",
+        "updated_at",
+        "cursor",
+        "author_prefs",
+        "taskboard",
+        "created_atoms"
+    ],
+    "properties": {
+        "version": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "store_id": {
+            "type": "string",
+            "minLength": 1
+        },
+        "session_id": {
+            "type": "string",
+            "minLength": 8
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "cursor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "section_id",
+                "task_id"
+            ],
+            "properties": {
+                "section_id": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "task_id": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "author_prefs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "tone",
+                "boundaries",
+                "style_profiles",
+                "notes"
+            ],
+            "properties": {
+                "tone": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "keywords",
+                        "avoid",
+                        "target_reading_level"
+                    ],
+                    "properties": {
+                        "keywords": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "avoid": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "target_reading_level": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "boundaries": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "hard_facts",
+                        "no_go",
+                        "must_include"
+                    ],
+                    "properties": {
+                        "hard_facts": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "no_go": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "must_include": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "style_profiles": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Names/paths of style profiles to apply when drafting."
+                },
+                "notes": {
+                    "type": "string"
+                }
+            }
+        },
+        "taskboard": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "sections",
+                "tasks"
+            ],
+            "properties": {
+                "sections": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "section_id",
+                            "title",
+                            "status"
+                        ],
+                        "properties": {
+                            "section_id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "pending",
+                                    "in_progress",
+                                    "complete",
+                                    "skipped"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "tasks": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "task_id",
+                            "section_id",
+                            "title",
+                            "status",
+                            "priority",
+                            "attempts",
+                            "history"
+                        ],
+                        "properties": {
+                            "task_id": {
+                                "type": "string"
+                            },
+                            "section_id": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "pending",
+                                    "drafted",
+                                    "approved",
+                                    "applied",
+                                    "skipped",
+                                    "blocked",
+                                    "failed"
+                                ]
+                            },
+                            "priority": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                            },
+                            "attempts": {
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "last_error": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "inputs": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "description": "Captured author answers, selected options, etc."
+                            },
+                            "draft_path": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "applied_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "date-time"
+                            },
+                            "history": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "ts",
+                                        "event",
+                                        "detail"
+                                    ],
+                                    "properties": {
+                                        "ts": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        },
+                                        "event": {
+                                            "type": "string",
+                                            "enum": [
+                                                "asked",
+                                                "answered",
+                                                "drafted",
+                                                "revised",
+                                                "regenerated",
+                                                "approved",
+                                                "applied",
+                                                "skipped",
+                                                "jumped",
+                                                "error"
+                                            ]
+                                        },
+                                        "detail": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "created_atoms": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "atom_id",
+                    "atom_type",
+                    "path"
+                ],
+                "properties": {
+                    "atom_id": {
+                        "type": "string"
+                    },
+                    "atom_type": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}
